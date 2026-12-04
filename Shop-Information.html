@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.3.0/dist/leaflet.css" />
+<link rel="stylesheet" href="css/style.css" type="text/css">
+<script src="https://unpkg.com/leaflet@1.3.0/dist/leaflet.js"></script>
+<script src="js/saveLink.js"></script>
+<script src="js/page_jump.js"></script><!--ここの設定を別のページにも追加する-->
+
+</head>
+<body>
+<!--タブ-->
+
+<header>
+  <img src='png/kindiner_logo.png' width='150' height='100' class="logo">
+  <div class="None_item"></div>
+  <div class="None_item"></div>
+  <div class="None_item"></div>
+  <div class="tabs">
+      <button class="tab-button" onclick="location.href='Home.html'">home</button>
+      <button class="now-tab-button" onclick="showTab('shop')">店情報一覧</button>
+      <button class="tab-button" onclick="location.href='Proposal-Shop.html'">空いている店の提案</button>
+      <!--<button class="tab-button" onclick="location.href='Delivery-Link.html'">デリバリーリンク</button>-->
+      <button class="tab-button" onclick="location.href='Recommended-Teacher.html'">教授のおすすめ</button>
+      <button class="icon-button" onclick="pageJump()">
+        <img src="png/icon.png" class="login_icon" alt="Account Image" style="height: 100%;">
+        <p class="login_text">ログイン</p>
+    </button>
+  </div>
+</header>
+
+<!--店情報一覧-->
+<div class="section">
+  <div class="shop_waku">
+    <div class="shop_List" id="ajiman">
+      <div class="None_item"></div>
+      <div class="shop_item">
+        <div class="shop_info">
+          <div class="shop_T">
+            味店 焼マン Eキャンパス店
+          </div>
+          <div class="star_button">
+            <button class="fav-button" onclick="saveLink('ajiman')" shop_name="味店　焼マン　Eキャンパス店">★</button>
+          </div>
+        </div>
+        <div class="shop_miniList">
+          <div class="shop_miniItem">
+            <a>場所：</a><br>
+            <a>KUDUS前</a><br><br>
+          </div>
+          <div class="shop_miniItem">
+            <a>営業時間：</a><br>
+            <a>（月〜金）10:30～19:00</a><br><br>
+          </div>
+          <div class="shop_miniItem_1">
+            <a>メニューはこちらから</a><br>          </div>
+        </div>
+      </div>
+      <div class="shop_item">
+        <img src='png/ajiman.jpeg' width='200' height='200' class="shashin">
+      </div>
+      <div class="None_item"></div>
+    </div>
+  </div>
+  <div class="shop_waku">
+    <div class="shop_List" id="mendokoro">
+      <div class="None_item"></div>
+      <div class="shop_item">
+        <div class="shop_info">
+          <div class="shop_T">
+            めん処 御用
+          </div>
+          <div class="star_button">
+            <button class="fav-button" onclick="saveLink('mendokoro')" shop_name="めん処　御用">★</button>
+          </div>
+        </div>
+        <div class="shop_miniList">
+          <div class="shop_miniItem">
+            <a>場所：</a><br>
+            <a>BLOSSOM CAFÉ</a><br><br>
+          </div>
+          <div class="shop_miniItem">
+            <a>営業時間：</a><br>
+            <a>（月〜金）11:00〜15:30</a><br><br>
+          </div>
+          <div class="shop_miniItem_1">
+            <a>メニューはこちらから</a><br>
+          </div>
+        </div>
+      </div>
+      <div class="shop_item">
+        <img src='png/mendokoro.jpeg' width='200' height='200' class="shashin">
+      </div>
+      <div class="None_item"></div>
+    </div>
+  </div>
+  <div class="shop_waku">
+    <div class="shop_List" id="sukiya">
+      <div class="None_item"></div>
+      <div class="shop_item">
+        <div class="shop_info">
+          <div class="shop_T">
+            すき家 近畿大学店
+          </div>
+          <div class="star_button">
+            <button class="fav-button" onclick="saveLink('sukiya')" shop_name="すき家">★</button>
+          </div>
+        </div>
+        <div class="shop_miniList">
+          <div class="shop_miniItem">
+            <a>場所：</a><br>
+            <a>BLOSSOM CAFÉ</a><br><br>
+          </div>
+          <div class="shop_miniItem">
+            <a>営業時間：</a><br>
+            <a>（月〜金）10:00〜20:00<br>（土曜日）10:00~17:00</a><br><br>
+          </div>
+          <div class="shop_miniItem_1">
+            <a>メニューはこちらから</a><br>
+          </div>
+        </div>
+      </div>
+      <div class="shop_item">
+        <img src='png/sukiya.png' width='200' height='200' class="shashin">
+      </div>
+      <div class="None_item"></div>
+    </div>
+  </div>
+  <div class="shop_waku">
+    <div class="shop_List" id="susuranka">
+      <div class="None_item"></div>
+      <div class="shop_item">
+        <div class="shop_info">
+          <div class="shop_T">
+            近大をすすらんか。
+          </div>
+          <div class="star_button">
+            <button class="fav-button" onclick="saveLink('susuranka')" shop_name="近大をすすらんか。">★</button>
+          </div>
+        </div>
+        <div class="shop_miniList">
+          <div class="shop_miniItem">
+            <a>場所：</a><br>
+            <a>BLOSSOM CAFÉ</a><br><br>
+          </div>
+          <div class="shop_miniItem">
+            <a>営業時間：</a><br>
+            <a>（月〜金）11:00〜15:30</a><br><br>
+          </div>
+          <div class="shop_miniItem_1">
+            <a>メニューはこちらから</a><br>
+          </div>
+        </div>
+      </div>
+      <div class="shop_item">
+        <img src='png/susuranka.jpeg' width='200' height='200' class="shashin">
+      </div>
+      <div class="None_item"></div>
+    </div>
+  </div>
+  <div class="shop_waku">
+    <div class="shop_List" id="november">
+      <div class="None_item"></div>
+      <div class="shop_item">
+        <div class="shop_info">
+          <div class="shop_T">
+            Cafeteria November
+          </div>
+          <div class="star_button">
+            <button class="fav-button" onclick="saveLink('november')" shop_name="Cafeteria November">★</button>
+          </div>
+        </div>
+        <div class="shop_miniList">
+          <div class="shop_miniItem">
+            <a>場所：</a><br>
+            <a>11月ホール</a><br><br>
+          </div>
+          <div class="shop_miniItem">
+            <a>営業時間：</a><br>
+            <a>（月〜金）11:00〜15:30</a><br><br>
+          </div>
+          <div class="shop_miniItem_1">
+            <a>メニューはこちらから</a><br>
+          </div>
+        </div>
+      </div>
+      <div class="shop_item">
+        <img src='png/november.jpeg' width='200' height='200' class="shashin">
+      </div>
+      <div class="None_item"></div>
+    </div>
+  </div>
+  <div class="shop_waku">
+    <div class="shop_List" id="powercafe">
+      <div class="None_item"></div>
+      <div class="shop_item">
+        <div class="shop_info">
+          <div class="shop_T">
+            DNS POWER CAFE
+          </div>
+          <div class="star_button">
+            <button class="fav-button" onclick="saveLink('powercafe')" shop_name="DNS POWER CAFE">★</button>
+          </div>
+        </div>
+        <div class="shop_miniList">
+          <div class="shop_miniItem">
+            <a>場所：</a><br>
+            <a>7号館1F</a><br><br>
+          </div>
+          <div class="shop_miniItem">
+            <a>営業時間：</a><br>
+            <a>（月〜金）11:00〜15:00</a><br><br>
+          </div>
+          <div class="shop_miniItem_1">
+            <a>メニューはこちらから</a><br>
+          </div>
+        </div>
+      </div>
+      <div class="shop_item">
+        <img src='png/powercafe.jpeg' width='200' height='200' class="shashin">
+      </div>
+      <div class="None_item"></div>
+    </div>
+  </div>
+  <div class="shop_waku">
+    <div class="shop_List" id="pit_diner">
+      <div class="None_item"></div>
+      <div class="shop_item">
+        <div class="shop_info">
+          <div class="shop_T">
+            THE CHARGING PIT&DINER
+          </div>
+          <div class="star_button">
+            <button class="fav-button" onclick="saveLink('pit_diner')" shop_name="THE CHARGING PIT&DINER">★</button>
+          </div>
+        </div>
+        <div class="shop_miniList">
+          <div class="shop_miniItem">
+            <a>場所：</a><br>
+            <a>7号館1F</a><br><br>
+          </div>
+          <div class="shop_miniItem">
+            <a>営業時間：</a><br>
+            <a>（月〜金）11:00〜15:00</a><br><br>
+          </div>
+          <div class="shop_miniItem_1">
+            <a>メニューはこちらから</a><br>
+          </div>
+        </div>
+      </div>
+      <div class="shop_item">
+        <img src='png/pitdiner.jpeg' width='200' height='200' class="shashin">
+      </div>
+      <div class="None_item"></div>
+    </div>
+  </div>
+  <div class="shop_waku">
+    <div class="shop_List" id="hizirian">
+      <div class="None_item"></div>
+      <div class="shop_item">
+        <div class="shop_info">
+          <div class="shop_T">
+            聖庵
+          </div>
+          <div class="star_button">
+            <button class="fav-button" onclick="saveLink('hizirian')" shop_name="聖庵">★</button>
+          </div>
+        </div>
+        <div class="shop_miniList">
+          <div class="shop_miniItem">
+            <a>場所：</a><br>
+            <a>7号館1F</a><br><br>
+          </div>
+          <div class="shop_miniItem">
+            <a>営業時間：</a><br>
+            <a>（月〜金）11:00〜14:30</a><br><br>
+          </div>
+          <div class="shop_miniItem_1">
+            <a>メニューはこちらから</a><br>
+          </div>
+        </div>
+      </div>
+      <div class="shop_item">
+        <img src='png/hizirian.jpeg' width='200' height='200' class="shashin">
+      </div>
+      <div class="None_item"></div>
+    </div>
+  </div>
+  <div class="shop_waku">
+    <div class="shop_List" id="allday">
+      <div class="None_item"></div>
+      <div class="shop_item">
+        <div class="shop_info">
+          <div class="shop_T">
+            ALL DAY COFFEE
+          </div>
+          <div class="star_button">
+            <button class="fav-button" onclick="saveLink('allday')" shop_name="ALL DAY COFFEE">★</button>
+          </div>
+        </div>
+        <div class="shop_miniList">
+          <div class="shop_miniItem">
+            <a>場所：</a><br>
+            <a>4号館1F</a><br><br>
+          </div>
+          <div class="shop_miniItem">
+            <a>営業時間：</a><br>
+            <a>（月〜金）11:00～17:00</a><br><br>
+          </div>
+          <div class="shop_miniItem_1">
+            <a>メニューはこちらから</a><br>
+          </div>
+        </div>
+      </div>
+      <div class="shop_item">
+        <img src='png/allday.jpeg' width='200' height='200' class="shashin">
+      </div>
+      <div class="None_item"></div>
+    </div>
+  </div>
+  <div class="shop_waku">
+    <div class="shop_List" id="mini_november">
+      <div class="None_item"></div>
+      <div class="shop_item">
+        <div class="shop_info">
+          <div class="shop_T">
+            Mini Shop November
+          </div>
+          <div class="star_button">
+            <button class="fav-button" onclick="saveLink('mini_november')" shop_name="Mini Shop November">★</button>
+          </div>
+        </div>
+        <div class="shop_miniList">
+          <div class="shop_miniItem">
+            <a>場所：</a><br>
+            <a>11月ホール</a><br><br>
+          </div>
+          <div class="shop_miniItem">
+            <a>営業時間：</a><br>
+            <a>24時間営業</a><br><br>
+          </div>
+          <div class="shop_miniItem_1">
+            <a>メニューはこちらから</a><br>
+          </div>
+        </div>
+      </div>
+      <div class="shop_item">
+        <img src='png/mini_november.jpeg' width='200' height='200' class="shashin">
+      </div>
+      <div class="None_item"></div>
+    </div>
+  </div>
+  <div class="shop_waku">
+    <div class="shop_List" id="ice">
+      <div class="None_item"></div>
+      <div class="shop_item">
+        <div class="shop_info">
+          <div class="shop_T">
+            サーティワンアイスクリーム
+          </div>
+          <div class="star_button">
+            <button class="fav-button" onclick="saveLink('ice')" shop_name="サーティワンアイスクリーム">★</button>
+          </div>
+        </div>
+        <div class="shop_miniList">
+          <div class="shop_miniItem">
+            <a>場所：</a><br>
+            <a>7号館1F</a><br><br>
+          </div>
+          <div class="shop_miniItem">
+            <a>営業時間：</a><br>
+            <a>（月〜金）11:00～14:30</a><br><br>
+          </div>
+          <div class="shop_miniItem_1">
+            <a>メニューはこちらから</a><br>
+          </div>
+        </div>
+      </div>
+      <div class="shop_item">
+        <img src='png/31ice.jpeg' width='200' height='200' class="shashin">
+      </div>
+      <div class="None_item"></div>
+    </div>
+  </div>
+</div>
+
+
+</body>
+</html>
+
+<script>
+
+function showTab(tabId){
+
+  const tabs = document.querySelectorAll(".tab-content");
+
+  tabs.forEach(tab=>{
+    tab.classList.remove("active");
+  });
+
+  document.getElementById(tabId).classList.add("active");
+}
+
+async function loadPage(text){
+    console.log(text);
+}
+
+
+
+</script>
