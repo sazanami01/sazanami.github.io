@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8"><!--文字化け対策-->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ログイン - Kindiner</title><!--タイトルぎめ-->
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .logo {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      margin-bottom: 48px;
+      display: block;
+    }
+
+    .form-area {
+      width: 100%;
+      max-width: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .input {
+      width: 100%;
+      height: 44px;
+      padding: 0 12px;
+      margin-bottom: 28px;
+      font-size: 14px;
+      color: #333333;
+      background-color: #ffffff;
+      border: 1.5px solid #555555;
+      border-radius: 4px;
+      outline: none;
+    }
+
+    .input::placeholder {
+      color: #666666;
+      font-size: 12px;
+    }
+
+    .input:focus {
+      border-color: #1a1a1a;
+    }
+
+    .btn {
+      width: 100%;
+      height: 54px;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 20px;
+      cursor: pointer; 
+      transition: opacity 0.2s, background-color 0.2s;
+    }
+
+    .btn-login {
+      background-color: #1e1e1e;
+      color: #ffffff;
+      border: none;
+      margin-top: 8px;
+      margin-bottom: 16px;
+    }
+
+    .btn-login:hover {
+      opacity: 0.85;
+    }
+
+    .btn-register {
+      background-color: #ffffff;
+      color: #1e1e1e;
+      border: 1.5px solid #555555;
+    }
+
+    .btn-register:hover {
+      background-color: #f5f5f5;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- ロゴ画像 -->
+    <img src="png/Kindiner.jpg" alt="Kindiner 大学生活を、おいしく。" class="logo">
+
+    <div class="form-area">
+      <input id="id" class="input" type="text" placeholder="ログインID">
+      <input id="password" class="input" type="password" placeholder="パスワード">
+
+      <button class="btn btn-login" onclick="Login()">ログイン</button>
+      <button class="btn btn-register" onclick="moveAccount()">新規登録</button>
+    </div>
+  </div>
+
+<script>
+const URL = "https://script.google.com/macros/s/AKfycbyFkaSPDgF8UlkRtPctZtxcp5nD5Z2PpVojbPZhOBkpy4ZRF4NX6vTeM9nRKXpj2roItw/exec";
+async function Login() {
+
+  const id = document.getElementById("id").value;
+  const password = document.getElementById("password").value;
+
+  const hashedID = await sha256(id)
+  const hashedPass = await sha256(password)
+  
+  try {
+    const response = await fetch(URL, { //連絡が来るまで待機fetch外部と連絡するための機能
+      method: "POST", 
+      body: JSON.stringify({
+        action: "login",
+        id: hashedID,
+        password: hashedPass
+      })
+    });
+
+    const result = await response.text();
+    
+    if(result === "pass_e"){
+      alert("パスワードが違います");
+    }else if(result === "id_e"){
+      alert("idが登録されていません");
+    }else{
+      // alert("ログインしました");
+      localStorage.setItem("information", result);
+      window.location.href = "MyPage.html";
+    }
+  } catch (error) {
+    console.error("エラーが発生しました:", error);
+    alert("送信に失敗しました");
+  }
+}
+
+async function moveAccount(){
+  window.location.href = "Account.html";
+}
+
+async function sha256(text){
+    const uint8  = new TextEncoder().encode(text)
+    const digest = await crypto.subtle.digest('SHA-256', uint8)
+    return Array.from(new Uint8Array(digest)).map(v => v.toString(16).padStart(2,'0')).join('')
+}
+</script>
+
+</body>
+</html>

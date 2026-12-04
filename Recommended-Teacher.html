@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.3.0/dist/leaflet.css" />
+<link rel="stylesheet" href="css/style.css" type="text/css">
+<script src="js/page_jump.js"></script><!--ここの設定を別のページにも追加する-->
+<script src="https://unpkg.com/leaflet@1.3.0/dist/leaflet.js"></script>
+
+</head>
+<body>
+
+<!--タブ-->
+<header>
+  <img src='png/kindiner_logo.png' width='150' height='100' class="logo">
+  <div class="None_item"></div>
+  <div class="None_item"></div>
+  <div class="None_item"></div>
+  <div class="tabs">
+    <button class="tab-button" onclick="location.href='Home.html'">home</button>
+    <button class="tab-button" onclick="location.href='Shop-Information.html'">店情報一覧</button>
+    <button class="tab-button" onclick="location.href='Proposal-Shop.html'">空いている店の提案</button>
+    <!--<button class="tab-button" onclick="location.href='Delivery-Link.html'">デリバリーリンク</button>-->
+    <button class="now-tab-button" onclick="showTab('recommended')">教授のおすすめ</button>
+    <button class="icon-button" onclick="pageJump()">
+        <img src="png/icon.png" class="login_icon" alt="Account Image" style="height: 100%;">
+        <p class="login_text">ログイン</p>
+    </button>
+  </div>
+</header>
+
+
+<div class="section" id="sec">
+
+<!--教授のおすすめのお店-->
+<div class="None_item"></div>
+<div class="mokuji">
+  <h1>各学部の教授おすすめのお店紹介！</h1>
+  <h4>目次</h4>
+  <button class="teacher_button" onclick="location.href='Recommended-Teacher.html#nursing'"><a class="mokuji_text">看護学部</a></button>
+  <button class="teacher_button" onclick="location.href='Recommended-Teacher.html#jurisprudence'"><a class="mokuji_text">法学部</a></button>
+  <button class="teacher_button" onclick="location.href='Recommended-Teacher.html#SchoolOfEconomics'"><a class="mokuji_text">経済学部</a></button>
+  <button class="teacher_button" onclick="location.href=' '"><a class="mokuji_text">経営学部</a></button><br>
+  <button class="teacher_button" onclick="location.href=' '"><a class="mokuji_text">理工学部</a></button>
+  <button class="teacher_button" onclick="location.href=' '"><a class="mokuji_text">建築学部</a></button>
+  <button class="teacher_button" onclick="location.href=' '"><a class="mokuji_text">薬学部</a></button>
+  <button class="teacher_button" onclick="location.href=' '"><a class="mokuji_text">文芸学部</a></button><br>
+  <button class="teacher_button" onclick="location.href=' '"><a class="mokuji_text">総合社会学部</a></button>
+  <button class="teacher_button" onclick="location.href=' '"><a class="mokuji_text">国際学部</a></button>
+  <button class="teacher_button" onclick="location.href=' '"><a class="mokuji_text">情報学部</a></button>
+  <button class="teacher_button" onclick="location.href=' '"><a class="mokuji_text">農学部</a></button><br>
+  <button class="teacher_button" onclick="location.href=' '"><a class="mokuji_text">医学部</a></button>
+  <button class="teacher_button" onclick="location.href=' '"><a class="mokuji_text">生物理工学部</a></button>
+  <button class="teacher_button" onclick="location.href=' '"><a class="mokuji_text">工学部</a></button>
+  <button class="teacher_button" onclick="location.href=' '"><a class="mokuji_text">産業理工学部</a></button><br>
+  <button class="teacher_button" onclick="location.href=' '"><a class="mokuji_text">短期大学部</a></button>
+</div>
+
+<div class="all_list">
+  <div class="None_item" id="nursing"></div>
+  <div class="None_item"></div>
+  <h1>看護学部の教授おすすめ！</h1>
+  <div class="one_teather_item">
+    <div class="teacher_frame">
+      <div class="teacher_item">
+        <h2>〇〇教授のおすすめ店：？？店</h2><br>
+        <a class="teacher_comment">〇〇教授のコメント：？？？？？</a><br>
+        <a href=''>？？店の詳細情報はこちら！</a>
+      </div>
+    </div>
+    <div class="teacher_frame">
+      <div class="teacher_item">
+        <h2>〇〇教授のおすすめ店：？？店</h2><br>
+        <a class="teacher_comment">〇〇教授のコメント：？？？？？</a><br>
+        <a href=''>？？店の詳細情報はこちら！</a>
+      </div>
+    </div>
+    <div class="teacher_frame">
+      <div class="teacher_item">
+        <h2>〇〇教授のおすすめ店：？？店</h2><br>
+        <a class="teacher_comment">〇〇教授のコメント：？？？？？</a><br>
+        <a href=''>？？店の詳細情報はこちら！</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="None_item" id="jurisprudence"></div>
+  <div class="None_item"></div>
+  <h1>法学部の教授おすすめ！</h1>
+  <div class="one_teather_item">
+    <div class="teacher_frame">
+      <div class="teacher_item">
+        <h2>〇〇教授のおすすめ店：？？店</h2><br>
+        <a class="teacher_comment">〇〇教授のコメント：？？？？？</a><br>
+        <a href=''>？？店の詳細情報はこちら！</a>
+      </div>
+    </div>
+    <div class="teacher_frame">
+      <div class="teacher_item">
+        <h2>〇〇教授のおすすめ店：？？店</h2><br>
+        <a class="teacher_comment">〇〇教授のコメント：？？？？？</a><br>
+        <a href=''>？？店の詳細情報はこちら！</a>
+      </div>
+    </div>
+    <div class="teacher_frame">
+      <div class="teacher_item">
+        <h2>〇〇教授のおすすめ店：？？店</h2><br>
+        <a class="teacher_comment">〇〇教授のコメント：？？？？？</a><br>
+        <a href=''>？？店の詳細情報はこちら！</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="None_item" id="SchoolOfEconomics"></div>
+  <div class="None_item"></div>
+  <h1>経済学部の教授おすすめ！</h1>
+  <div class="one_teather_item">
+    <div class="teacher_frame">
+      <div class="teacher_item">
+        <h2>〇〇教授のおすすめ店：？？店</h2><br>
+        <a class="teacher_comment">〇〇教授のコメント：？？？？？</a><br>
+        <a href=''>？？店の詳細情報はこちら！</a>
+      </div>
+    </div>
+    <div class="teacher_frame">
+      <div class="teacher_item">
+        <h2>〇〇教授のおすすめ店：？？店</h2><br>
+        <a class="teacher_comment">〇〇教授のコメント：？？？？？</a><br>
+        <a href=''>？？店の詳細情報はこちら！</a>
+      </div>
+    </div>
+    <div class="teacher_frame">
+      <div class="teacher_item">
+        <h2>〇〇教授のおすすめ店：？？店</h2><br>
+        <a class="teacher_comment">〇〇教授のコメント：？？？？？</a><br>
+        <a href=''>？？店の詳細情報はこちら！</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+
+<script>
+
+function showTab(tabId){
+
+  const tabs = document.querySelectorAll(".tab-content");
+
+  tabs.forEach(tab=>{
+    tab.classList.remove("active");
+  });
+
+  document.getElementById(tabId).classList.add("active");
+}
+
+</script>
+</div>
+</body>
+</html>

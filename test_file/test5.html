@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>マップのテスト</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.3.0/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.3.0/dist/leaflet.js"></script>
+  <style>
+    /*紫色のアイコンのCSS  */
+    .icon1 {
+      width: 20px !important;
+      height: 20px !important;
+      border-radius: 10px;
+      border: 3px solid #fdfdfd;
+      box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+      background-color: rgb(13, 129, 224);
+    }
+  </style>
+  <script>
+    function init(){
+      // 1. 地図の初期化
+      var map = L.map('mapcontainer');
+      map.setView([34.651172, 135.589437], 50); // 画像が見えるようにズームレベルを調整
+
+      // 2. 背景の地理院地図
+      L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png', {
+          attribution: "<a href='https://maps.gsi.go.jp/development/ichiran.html' target='_blank'>地理院タイル</a>"
+      }).addTo(map);
+      var mpoint = [34.651000, 135.591516];
+      var sukiyaPoint = [34.650862,135.589815]
+
+      // --- 画像の追加設定 ---//
+      // 3. 表示したい画像のURL（ローカルファイルやURL）
+      var imageUrl = 'map.png'; 
+      
+      // 4. 画像を表示する四角形の範囲 [北緯, 東経]
+      // 南西(左下)と北東(右上)の角を指定します
+      var imageBounds = [[34.649228, 135.585616], [34.654499, 135.596779]];
+
+      // 5. 画像を地図に追加
+      L.imageOverlay(imageUrl, imageBounds, {
+          opacity: 0, // 透明度（0〜1）
+          alt: "表示画像"
+      }).addTo(map);
+      var myIcon1 = L.divIcon({ className: 'icon1', iconAnchor: [13, 13] });
+      var sucontents = "味マン<br><img src='ajiman.jpeg' width='500' height='375'><br><a>注文時間(月〜金）10:30～19:00</a><br><a>メニューはこちらから</a><br><a href= 'https://www.ubereats.com/jp/store/%E7%84%BC%E3%83%9E%E3%83%B3-yakiman/Sy4OFiIYQhGf12dxW2-L_A?diningMode=DELIVERY&pl=JTdCJTIyYWRkcmVzcyUyMiUzQSUyMiVFNSVBNCVBNyVFOSU5OCVBQSVFNSVCOCU4MiUyMiUyQyUyMnJlZmVyZW5jZSUyMiUzQSUyMkNoSUo0ZUlHTkZYbUFHQVI1eTlxNUc3Qlc4VSUyMiUyQyUyMnJlZmVyZW5jZVR5cGUlMjIlM0ElMjJnb29nbGVfcGxhY2VzJTIyJTJDJTIybGF0aXR1ZGUlMjIlM0EzNC42OTM3MjQ5JTJDJTIybG9uZ2l0dWRlJTIyJTNBMTM1LjUwMjI1MzUlN0Q%3D'>デリバリーはこちらから</a>"
+      var sukiyaComents = "すき家<br><img src='sukiya.png' width='500' height='375'><br><a>注文時間(月〜金）10:00〜20:00（土曜日:10:00~17:00)</a><br><a href= 'https://www.sukiya.jp/menu/in/gyudon/'>メニューはこちらから</a><br><a href= 'https://takeout.sukiya.jp'>デリバリーはこちらから</a>"
+
+      var popup1 = L.popup({ maxWidth: 550 }).setContent(sucontents);
+      var sukiyaPopUp = L.popup({ maxWidth: 550 }).setContent(sukiyaComents);
+      L.marker(mpoint, { draggable: false, icon:myIcon1}).bindPopup(popup1).bindTooltip("味マン").addTo(map);
+      L.marker(sukiyaPoint, { draggable: false, icon:myIcon1}).bindPopup(sukiyaPopUp).bindTooltip("すき家").addTo(map);
+      // ---------------------
+    }
+  </script>   
+</head>
+<body onload="init()">
+  <div id="mapcontainer" style="width:1200px;height:600px"></div>
+</body>
+</html>
