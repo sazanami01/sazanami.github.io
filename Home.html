@@ -48,28 +48,30 @@
         align-items: center;
         padding: 16px;
     }
-    .panel-overlay.active {
-        display: flex;
-    }
+    .panel-overlay.active { display: flex; }
 
     .panel-content {
         background-color: #ffffff;
-        padding: 32px 36px;
+        padding: 52px 32px 32px;
         border-radius: 12px;
         border: 1px solid #d1d5db;
         width: 100%;
-        max-width: 680px;
+        max-width: 920px;
+        max-height: 90vh;
+        overflow-y: auto;
         box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
         position: relative;
         box-sizing: border-box;
         font-family: 'Noto Sans JP', "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
     }
-
+    
+    .panel-content[data-count="1"] { max-width: 504px; }
+    
     .close-btn,
     .close-btn:hover {
         position: absolute;
-        top: 14px;
-        right: 20px;
+        top: 10px;
+        right: 16px;
         font-size: 30px;
         line-height: 1;
         color: #4b5563 !important;
@@ -81,72 +83,94 @@
         user-select: none;
     }
 
-    /* ヘッダー（店名・階数） */
+    /* ヘッダー（建物名） */
     .panel-header {
-        display: flex;
-        justify-content: center;
-        align-items: baseline;
-        gap: 10px;
-        margin-bottom: 24px;
-        padding-bottom: 14px;
-        padding-right: 24px;
+        text-align: center;
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+        /* padding-right: 24px; */
         border-bottom: 1px solid #e5e7eb;
     }
     .panel-title {
         margin: 0;
         color: #111827;
-        font-size: 32px;
+        font-size: 28px;
         font-weight: 700;
     }
-    .panel-floor {
-        color: #6b7280;
-        font-size: 20px;
-        font-weight: 500;
+
+    /* 店舗カードのグリッド（最大2列×2行） */
+    .shop-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+    .shop-grid[data-count="1"] {
+        grid-template-columns: 1fr;
+        max-width: 440px;
+        margin: 0 auto;
     }
 
-    /* メインコンテンツ（左：画像 / 右：情報） */
-    .panel-body {
+    /* 店舗カード1枚 */
+    .shop-card {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        background-color: #ffffff;
+        box-sizing: border-box;
+    }
+    .shop-card-top {
         display: flex;
         align-items: center;
-        gap: 28px;
+        gap: 14px;
     }
-    .panel-image-box {
-        width: 220px;
-        height: 220px;
+    .shop-card-image {
+        width: 88px;
+        height: 88px;
         flex-shrink: 0;
         border-radius: 8px;
         overflow: hidden;
         background-color: #f3f4f6;
         border: 1px solid #e5e7eb;
     }
-    .panel-image-box img {
+    .shop-card-image img {
         width: 100%;
         height: 100%;
         object-fit: cover;
         display: block;
     }
-
-    .panel-info {
-        flex: 1;
+    .shop-card-heading {
         display: flex;
         flex-direction: column;
-        align-items: flex-start;
-        text-align: left;
-        gap: 14px;
+        gap: 2px;
+        min-width: 0;
+    }
+    .shop-card-title {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 700;
+        color: #111827;
+        line-height: 1.3;
+    }
+    .shop-card-floor {
+        font-size: 14px;
+        font-weight: 500;
+        color: #6b7280;
     }
 
-    /* 営業時間 */
-    /* 営業時間バッジ */
+    /* 営業時間バッジ（青） */
     .panel-hours {
         margin: 0;
-        padding: 10px 24px;
+        padding: 8px 16px;
         width: 100%;
         box-sizing: border-box;
         background-color: #eff6ff;
         border: 1.5px solid #bfdbfe;
         color: #1d4ed8;
         border-radius: 999px;
-        font-size: 20px;
+        font-size: 16px;
         font-weight: 700;
         display: inline-flex;
         align-items: center;
@@ -156,8 +180,8 @@
     .panel-hours::before {
         content: "";
         display: inline-block;
-        width: 20px;
-        height: 20px;
+        width: 18px;
+        height: 18px;
         background-color: currentColor;
         mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpolyline points='12 6 12 12 16 14'/%3E%3C/svg%3E") no-repeat center / contain;
         -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpolyline points='12 6 12 12 16 14'/%3E%3C/svg%3E") no-repeat center / contain;
@@ -166,51 +190,26 @@
     /* 一言紹介 */
     .panel-intro {
         margin: 0;
-        font-size: 15px;
+        font-size: 14px;
         line-height: 1.7;
         color: #374151;
+        flex: 1;
     }
 
     /* 詳細リンクボタン */
     .panel-link {
         display: inline-block;
-        margin-top: 6px;
-        padding: 10px 22px;
+        align-self: flex-start;
+        padding: 8px 18px;
         background-color: #2563eb;
         color: #ffffff;
-        font-size: 15px;
+        font-size: 14px;
         font-weight: 700;
         text-decoration: none;
         border-radius: 6px;
     }
-    .panel-link:hover {
-        background-color: #1d4ed8;
-    }
+    .panel-link:hover { background-color: #1d4ed8; }
 
-    /* スマホ対応 */
-    @media (max-width: 600px) {
-        .panel-content {
-            padding: 24px 20px;
-        }
-        .panel-title {
-            font-size: 24px;
-        }
-        .panel-floor {
-            font-size: 16px;
-        }
-        .panel-body {
-            flex-direction: column;
-            gap: 18px;
-        }
-        .panel-image-box {
-            width: 180px;
-            height: 180px;
-        }
-        .panel-info {
-            align-items: center;
-            text-align: center;
-        }
-    }
 </style>
 </head>
 <body>
@@ -321,9 +320,9 @@ function showTab(tabId){
 
     // 左ドラッグ=回転、右ドラッグ=移動
     controls.mouseButtons = {
-        LEFT: THREE.MOUSE.ROTATE,
+        LEFT: THREE.MOUSE.PAN,
         MIDDLE: THREE.MOUSE.DOLLY,
-        RIGHT: THREE.MOUSE.PAN
+        RIGHT: THREE.MOUSE.ROTATE
     };
     controls.touches = {
         ONE: THREE.TOUCH.ROTATE,
@@ -349,33 +348,51 @@ function showTab(tabId){
     // 店舗情報#####
     const pinData = {
         'Cube': {
-            title: 'Cafeteria November',
-            floor: '地下1F',
-            image: 'png/shop1.jpg',
-            hours: '11:00〜15:30',
-            intro: '昔ながらのカレーライスやボリューム満点の日替わり定食など、安くてウマい「これぞ学食」なメニューの宝庫。',
-            detailUrl: 'Shop-Information.html#november'
+            buildingName: '学生食堂棟',
+            shops: [
+                {
+                    title: 'Cafeteria November',
+                    floor: '地下1F',
+                    image: 'png/shop1.jpg',
+                    hours: '11:00〜15:30',
+                    intro: '昔ながらのカレーライスやボリューム満点の日替わり定食など、安くてウマい「これぞ学食」なメニューの宝庫。',
+                    detailUrl: 'Shop-Information.html#november'
+                },
+                {
+                    title: '店舗2',
+                    floor: '1F',
+                    image: 'png/shop2.jpg',
+                    hours: '10:00〜20:00',
+                    intro: '焼きたてパンとコーヒーが楽しめます。',
+                    detailUrl: 'Shop-Information.html'
+                },
+                {
+                    title: '店舗3',
+                    floor: '2F',
+                    image: 'png/shop3.jpg',
+                    hours: '11:30〜22:00',
+                    intro: '一言紹介をここに入力。',
+                    detailUrl: 'Shop-Information.html'
+                },
+                {
+                    title: '店舗4',
+                    floor: '3F',
+                    image: 'png/shop4.jpg',
+                    hours: '11:00〜19:00',
+                    intro: '一言紹介をここに入力。',
+                    detailUrl: 'Shop-Information.html'
+                }
+            ]
         },
-        'Cube.002': {
-            title: '店舗2',
-            floor: '2F',
-            image: 'png/shop2.jpg',
-            hours: '10:00〜20:00',
-            intro: 'マップ上の球2のお店です。焼きたてパンとコーヒーが楽しめます。',
-            detailUrl: 'Shop-Information.html'
+        'Cube.1': {
+            shops: [
+                { title: '店舗5', floor: '1F', image: 'png/shop5.jpg', hours: '10:00〜20:00', intro: '一言紹介', detailUrl: 'Shop-Information.html' }
+            ]
         },
-        'Cube.004': {
-            title: '店舗3',
-            floor: 'B1F',
-            image: 'png/shop3.jpg',
-            hours: '11:30〜22:00',
-            intro: 'マップ上の球3のお店です。',
-            detailUrl: 'Shop-Information.html'
-        },
-        'Cube.005': { url: 'https://www.google.com' }
+        'Cube.005': { url: 'https://www.google.com' }   // 外部リンクのみ
     };
 
-    //glb読み込み
+    //glb読み込み####
     const loader = new GLTFLoader();
     loader.load('./KindaiMap06.glb', (gltf) => {
         const mapModel = gltf.scene;
@@ -385,7 +402,7 @@ function showTab(tabId){
             if (!child.isMesh) return;
             child.castShadow = true;
             child.receiveShadow = true;
-            if (['Cube', 'Cube.002', 'Cube.004', 'Cube.005', 'Cube.007'].includes(child.name)) {//####お店追加・修正
+            if (['Cube', 'Cube.1', 'Cube.004', 'Cube.005', 'Cube.007'].includes(child.name)) {//####お店追加・修正
                 pinObjects.push(child);
                 originalMaterials.set(child, child.material);
             }
@@ -439,35 +456,55 @@ function showTab(tabId){
         const data = pinData[obj.name];
         if (!data) return;
 
-        if (!data.title && data.url) {
+        // 外部リンクのみのピン
+        if (!data.shops && data.url) {
             window.open(data.url, '_blank', 'noopener');
             return;
         }
+        if (data.shops) openShopPanel(data);
+    });
 
-        document.getElementById('panelTitle').textContent = data.title || '';
+    // 店舗パネルを開く（最大4店舗）
+    const MAX_SHOPS = 4;
+    function openShopPanel(data) {
+        const shops = data.shops.slice(0, MAX_SHOPS);
 
-        const floorEl = document.getElementById('panelFloor');
-        if (data.floor) {
-            floorEl.textContent = data.floor;
-            floorEl.style.display = 'inline';
-        } else {
-            floorEl.style.display = 'none';
-        }
+        // 建物名（なければヘッダーごと非表示）
+        const header = document.getElementById('panelHeader');
+        document.getElementById('panelTitle').textContent = data.buildingName || '';
+        header.style.display = data.buildingName ? 'block' : 'none';
 
-        document.getElementById('panelImage').src = data.image || 'png/Kindiner.jpg';
-        document.getElementById('panelHours').textContent = data.hours || '';
-        document.getElementById('panelIntro').innerHTML = data.intro || '';
+        // カードをテンプレートから生成
+        const grid = document.getElementById('shopGrid');
+        grid.dataset.count = shops.length;
+        grid.closest('.panel-content').dataset.count = shops.length;
+        const tpl = document.getElementById('shopCardTemplate');
+        grid.innerHTML = '';
+        grid.dataset.count = shops.length;
 
-        const linkEl = document.getElementById('panelLink');
-        if (data.detailUrl) {
-            linkEl.href = data.detailUrl;
-            linkEl.style.display = 'inline-block';
-        } else {
-            linkEl.style.display = 'none';
-        }
+        shops.forEach((shop) => {
+            const card = tpl.content.cloneNode(true);
+            card.querySelector('.js-image').src = shop.image || 'png/Kindiner.jpg';
+            card.querySelector('.js-title').textContent = shop.title || '';
+
+            const floorEl = card.querySelector('.js-floor');
+            floorEl.textContent = shop.floor || '';
+            floorEl.style.display = shop.floor ? 'inline' : 'none';
+
+            card.querySelector('.js-hours').textContent = shop.hours || '';
+            card.querySelector('.js-intro').innerHTML = shop.intro || '';
+
+            const linkEl = card.querySelector('.js-link');
+            if (shop.detailUrl) {
+                linkEl.href = shop.detailUrl;
+            } else {
+                linkEl.style.display = 'none';
+            }
+            grid.appendChild(card);
+        });
 
         document.getElementById('myPanel').classList.add('active');
-    });
+    }
 
     //R=視点リセット  Esc=パネルを閉じる
     const homePos = camera.position.clone();
@@ -508,22 +545,30 @@ function showTab(tabId){
 <div class="panel-overlay" id="myPanel">
   <div class="panel-content">
     <span class="close-btn" id="closePanelBtn">&times;</span>
-    <div class="panel-header">
-      <h2 id="panelTitle" class="panel-title">店名</h2>
-      <span id="panelFloor" class="panel-floor">1F</span>
+    <div class="panel-header" id="panelHeader">
+      <h2 id="panelTitle" class="panel-title">建物名</h2>
     </div>
-    <div class="panel-body">
-      <div class="panel-image-box">
-        <img id="panelImage" src="png/Kindiner.jpg" alt="店舗画像">
-      </div>
-      <div class="panel-info">
-        <p id="panelHours" class="panel-hours">11:00〜21:00</p>
-        <p id="panelIntro" class="panel-intro">一言紹介</p>
-        <a id="panelLink" class="panel-link" href="#" target="_blank" rel="noopener">詳細はこちら！</a>
-      </div>
-    </div>
+
+    <!-- 店舗が最大4つ並ぶ -->
+    <div class="shop-grid" id="shopGrid"></div>
   </div>
 </div>
+
+<!-- 店舗カードのテンプレート（1店舗分） -->
+<template id="shopCardTemplate">
+  <article class="shop-card">
+    <div class="shop-card-top">
+      <div class="shop-card-image"><img class="js-image" src="png/Kindiner.jpg" alt="店舗画像"></div>
+      <div class="shop-card-heading">
+        <h3 class="shop-card-title js-title">店名</h3>
+        <span class="shop-card-floor js-floor">1F</span>
+      </div>
+    </div>
+    <p class="panel-hours js-hours">11:00〜21:00</p>
+    <p class="panel-intro js-intro">一言紹介</p>
+    <a class="panel-link js-link" href="#">詳細はこちら！</a>
+  </article>
+</template>
 
 </div>
 <script>

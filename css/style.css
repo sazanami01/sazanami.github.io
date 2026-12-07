@@ -228,6 +228,10 @@ header{
   font-size: clamp(10px,2.0vw,24px);
 }
 
+.proposal_account_item{
+  width:100px;
+}
+
 .shop_image{
   width:350px;
   max-width: 100%;
@@ -267,6 +271,25 @@ header{
   padding: 15px;
   border-radius: 8px;
   border: 1.5px solid rgba(255, 255, 255, 0.9);
+  font-size: clamp(10px,5.0vw,10px);
+  object-fit: cover;
+  overflow: hidden;
+  box-shadow: 
+                0 20px 40px rgba(31, 38, 135, 0.08),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.6),
+                inset 0 2px 4px rgba(255, 255, 255, 0.9);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.shop_item_A{
+  color:#000000;
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(16px);
+  height:220px;
+  -webkit-backdrop-filter: blur(16px);
+  padding: 15px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
   font-size: clamp(10px,2.0vw,18px);
   object-fit: cover;
   overflow: hidden;
@@ -281,6 +304,13 @@ header{
   display: grid;
   gap: 10px;
   grid-template-columns: 1fr 2.5fr 1fr 0.3fr;
+  grid-template-rows: 220px;
+}
+
+.shop_List_A {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr 2fr 1fr 1fr;
   grid-template-rows: 220px;
 }
 
@@ -326,7 +356,7 @@ header{
 .delivery_Big_List{
   display: grid;
   gap: 10px;
-  grid-template-columns: 1fr 3.5fr 0.3fr
+  grid-template-columns: 1fr 3.5fr 0.3fr;
 }
 
 .bigItem_D2{
@@ -394,22 +424,32 @@ header{
 
 .account_set{
   display: grid;
-  grid-template-columns: 0.5r 1fr 4fr 2.1fr;
-  grid-template-rows: 80px 1px 300px;
+  padding: 5px;
+  grid-template-columns: 1fr  1fr;
   gap: 10px;
 }
 
 .account_item{
-  font-size: clamp(5px,1.5vw,1000px);
-  background: #6a9eff;
-  padding: 10px;
+  color:#000000;
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 15px;
   border-radius: 8px;
-  border: 3px solid #0d44b2;
-  font-size: 40px;
-  color:#fff;
+  min-width: 150px;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  font-size: clamp(15px,2.0vw,100px);
+  object-fit: cover;
+  overflow: hidden;
+  box-shadow: 
+                0 20px 40px rgba(31, 38, 135, 0.08),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.6),
+                inset 0 2px 4px rgba(255, 255, 255, 0.9);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 .account_item_name{
-  color:#6a9eff;
+  width:300px;
+  color:rgba(255, 255, 255, 0.35);
 }
 .account_chenge1{
   grid-column: 3 / 5;
@@ -454,11 +494,26 @@ img.shashin{
   grid-template-rows: 70px 50px;
 }
 
+.shop_miniList_A{
+  display: grid;
+  vertical-align:  middle;
+  grid-template-columns: 1fr 3fr 3fr;
+}
+
 .shop_miniItem{
   padding: 10px;
   border-radius: 8px;
   color:#000000;
   font-size: clamp(15px,2.0vw,20px);
+}
+
+.shop_miniItem_A{
+  display: grid;
+  vertical-align: middle;
+  padding: 10px;
+  border-radius: 8px;
+  color:#000000;
+  font-size: clamp(15px,2.0vw,18px);
 }
 
 .shop_miniItem_1{
@@ -484,17 +539,30 @@ img.shashin{
 
 #drop-down-menu li a {
   text-decoration: none;
-  color: #FFFFFF;
-  background-color: #6a9eff;
-  border: 3px solid #0d44b2;
-  border-radius: 8px;
   display: block;
-  padding: 5px;
   z-index:999;
+
+  color:#000000;
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 8px;
+  border-radius: 8px;
+  min-width: 150px;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  font-size: clamp(15px,2.0vw,20px);
+  object-fit: cover;
+  overflow: hidden;
+  box-shadow: 
+                0 20px 40px rgba(31, 38, 135, 0.08),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.6),
+                inset 0 2px 4px rgba(255, 255, 255, 0.9);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 #drop-down-menu li:hover a {
-  background-color: #366dce;
+  background-color: rgba(234, 223, 223, 0.6);
+  transition: opacity 0.2s, background-color 0.2s;
 }
 #drop-down-menu li:hover ul {
   display: block;
@@ -510,12 +578,11 @@ img.shashin{
 #drop-down-menu li ul a {
   display: block;
   text-decoration: none;
-  color: #FFFFFF;
   background-color: #0000FF;
   z-index:999;
 }
 #drop-down-menu li ul li:hover a {
-  background-color: #3971da;
+  background-color: #b0b0b8;
   z-index:999;
 }
 #drop-down-menu:after {
@@ -545,7 +612,6 @@ img.shashin{
 }
 
 .shop_T{
-  font-size: 40px;
   font-weight: bold;
   font-size: clamp(20px,2.5vw,48px);
 }
@@ -556,15 +622,25 @@ img.shashin{
   grid-template-rows: 30px 50px;
 }
 
+.shop_info_A{
+  display: grid;
+  grid-template-columns: 10fr 1fr;
+  grid-template-rows: 30px 30px;
+}
+
+
 .logout-btn{
   border-radius: 8px;
   font-size: 20px;
   width: 200px;
   padding:10px;
   font-weight: bold;
-  color:#ffffff;
-  background-color: #3971da;
-  border: 3px solid #0d44b2;
+  box-shadow: 
+                0 20px 40px rgba(31, 38, 135, 0.08),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.6),
+                inset 0 2px 4px rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.35);
+  border: 1.5px solid rgba(234, 223, 223, 0.6);
 }
 
 .loading{
