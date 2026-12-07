@@ -136,6 +136,7 @@ async function sendData() {
       }
   
     } catch (error) {
+      alert(error.toString);
       console.error("エラーが発生しました:", error);
       alert("送信に失敗しました。");
     }
