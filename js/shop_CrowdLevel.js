@@ -29,7 +29,7 @@ function getToday(){
 }
 
 async function getShop_CrowdLevel(){
-    const URL = "https://script.google.com/macros/s/AKfycbz94jx06pcgwW4i6ZZyReFlA-hzQYX19nQb7sMfFgVGnCllHSgKufKbncpOoxutOqGr/exec"
+    //const URL = "https://script.google.com/macros/s/AKfycbz94jx06pcgwW4i6ZZyReFlA-hzQYX19nQb7sMfFgVGnCllHSgKufKbncpOoxutOqGr/exec"
     const week = getToday();
     const element = document.querySelector('.banner');
     console.log(element);

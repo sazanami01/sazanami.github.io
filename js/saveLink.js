@@ -1,5 +1,5 @@
 async function saveLink(shop_id){
-    const URL = "https://script.google.com/macros/s/AKfycbyFkaSPDgF8UlkRtPctZtxcp5nD5Z2PpVojbPZhOBkpy4ZRF4NX6vTeM9nRKXpj2roItw/exec";
+    //const URL = "https://script.google.com/macros/s/AKfycbyFkaSPDgF8UlkRtPctZtxcp5nD5Z2PpVojbPZhOBkpy4ZRF4NX6vTeM9nRKXpj2roItw/exec";
     const a ='#'+shop_id+' .fav-button';
     const element = document.querySelector(a);
     const shop_name = element.getAttribute('shop_name');

@@ -1,5 +1,5 @@
 async function getInformation(){
-    const URL = "https://script.google.com/macros/s/AKfycbyFkaSPDgF8UlkRtPctZtxcp5nD5Z2PpVojbPZhOBkpy4ZRF4NX6vTeM9nRKXpj2roItw/exec";
+    //const URL = "https://script.google.com/macros/s/AKfycbyFkaSPDgF8UlkRtPctZtxcp5nD5Z2PpVojbPZhOBkpy4ZRF4NX6vTeM9nRKXpj2roItw/exec";
     const insert = localStorage.getItem('information')
     const log_list = insert.split(",");
     const user_id = log_list[1]
