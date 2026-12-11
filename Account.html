@@ -105,29 +105,29 @@
 
 <script>
 
-//import {env} from 'cloudflare:workers';
-
-//const URL = env.URL;
-
 async function sendData() {
   const id = document.getElementById("id").value;
   const password = document.getElementById("password").value;
   const passwordCheck = document.getElementById("passwordCheck").value;
 
-  const hashedID = await sha256(id)
-  const hashedPass = await sha256(password)
+  const hashedID = await sha256(id);
+  const hashedPass = await sha256(password);
 
   if(password === passwordCheck){
     try {
-      const response = await fetch(URL, { 
+      const response = await fetch("/api/register", {
         method: "POST", 
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           action: "register",
           id: hashedID,
           password: hashedPass,
-          //secret: SECRET_TOKEN
         })
       });
+
+      if (!response.ok) {
+        throw new Error("登録処理に失敗しました");
+      }
 
       const result = await response.text();
 
@@ -139,7 +139,7 @@ async function sendData() {
       }
   
     } catch (error) {
-      alert(error.toString);
+      alert(error.toString());
       console.error("エラーが発生しました:", error);
       alert("送信に失敗しました。");
     }
